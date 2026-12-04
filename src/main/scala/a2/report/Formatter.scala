@@ -6,7 +6,7 @@ import java.util.Locale
 //Fixed format output for the results
 object Formatter:
 
-  private val Separator = "||"
+  private val Separator = "|"
   private val TwoDecimals = "%.2f"
 
   private def cell(c: Cell): String = c match {
@@ -17,10 +17,10 @@ object Formatter:
 
   //Data quality section: header, read, accepted and rejected
   def dataQuality(result: LoadResult): Vector[String] = Vector(
-    "===== DATA QUALITY =====",
-    s"Read$Separator${result.read}",
-    s"Accepted$Separator${result.accepted.size}",
-    s"Rejected$Separator${result.rejected.size}"
+    "== DATA QUALITY ==",
+    s"read$Separator${result.read}",
+    s"accepted$Separator${result.accepted.size}",
+    s"rejected$Separator${result.rejected.size}"
   )
 
   //One line per rejection type, only for standard errors
@@ -28,4 +28,4 @@ object Formatter:
 
   //Format for each question
   def section(name: String, body: Tabular): Vector[String] =
-    s"===== $name =====" +: body.lines.map(_.map(cell).mkString(Separator))
+    s"== $name ==" +: body.lines.map(_.map(cell).mkString(Separator))
