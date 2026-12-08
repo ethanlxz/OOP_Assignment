@@ -10,28 +10,38 @@ object Q1 extends Analysis[Q1Result]:
   /** Heading used by the report layer. */
   override val name: String = "Q1"
 
-  /** Aggregate accepted rows by market and rank means, breaking rounded ties by name. */
-  override def run(rows: Seq[Row]): Q1Result =
+  // Step 1: turn the accepted rows into one average per market.
+  private val marketAverages = Query[Seq[Row], Vector[(String, Double)]] { rows =>
     // Store only a sum and count for each market, rather than groups of rows.
     val totals = rows.groupMapReduce(_.market)(row => (row.usdPrice, 1L)) {
       case ((leftSum, leftCount), (rightSum, rightCount)) =>
         (leftSum + rightSum, leftCount + rightCount)
     }
 
-    val averages = totals.iterator.map { case (market, (sum, count)) =>
+    totals.iterator.map { case (market, (sum, count)) =>
       (market, sum / count.toDouble)
     }.toVector
+  }
 
-    val ranked = averages
-      .sortBy { case (market, average) =>
-        val rounded = BigDecimal.decimal(average)
-          .setScale(DecimalPlaces, BigDecimal.RoundingMode.HALF_UP)
-        (-rounded, market)
-      }
-      .take(TopN)
-      .zipWithIndex
-      .map { case ((market, average), index) =>
+  // Step 2: rank markets by their rounded average, then alphabetically for ties.
+  private val rankMarkets = Query[Vector[(String, Double)], Vector[(String, Double)]] { averages =>
+    averages.sortBy { case (market, average) =>
+      val rounded = BigDecimal.decimal(average)
+        .setScale(DecimalPlaces, BigDecimal.RoundingMode.HALF_UP)
+      (-rounded, market)
+    }
+  }
+
+  // Connect the queries, then transform the selected markets into result entries.
+  private val pipeline: Query[Seq[Row], Q1Result] = marketAverages
+    .andThen(rankMarkets)
+    .map(_.take(TopN))
+    .map { markets =>
+      val entries = markets.zipWithIndex.map { case ((market, average), index) =>
         Q1Entry(index + 1, market, average)
       }
+      Q1Result(entries)
+    }
 
-    Q1Result(ranked)
+  /** Execute the composed average, ranking and result-building queries. */
+  override def run(rows: Seq[Row]): Q1Result = pipeline.run(rows)

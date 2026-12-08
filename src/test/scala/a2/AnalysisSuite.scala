@@ -1,12 +1,26 @@
 package a2
 
-import a2.analysis.{Q2, Q3, Q4, Statistics}
+import a2.analysis.{Q1, Q2, Q3, Q4, Statistics}
 import a2.model.{Q2Entry, Q4Entry, Row}
 
 class AnalysisSuite extends munit.FunSuite:
   private def row(market: String, usd: Double, local: Double = 0.0,
                   commodity: String = "Rice", date: String = "2026-01"): Row =
     Row(date, market, commodity, local, usd)
+
+  test("Q1 composition averages markets, breaks rounded ties and keeps five ranks") {
+    val rows = Vector(
+      row("B", 10.004), row("A", 9.0), row("A", 11.002),
+      row("C", 9.0), row("D", 8.0), row("E", 7.0), row("F", 6.0)
+    )
+    val result = Q1.run(rows)
+    // A=(9+11.002)/2=10.001 and B=10.004 both round to 10.00.
+    // Name order puts A first; retaining five of six markets excludes F.
+    assertEquals(result.entries.map(_.market), Vector("A", "B", "C", "D", "E"))
+    // Five selected entries receive consecutive ranks from 1 through 5.
+    assertEquals(result.entries.map(_.rank), Vector(1, 2, 3, 4, 5))
+    assertEqualsDouble(result.entries.headOption.fold(0.0)(_.averageUsdPrice), 10.001, 0.000001)
+  }
 
   test("Q2 averages each commodity and sorts names alphabetically") {
     val rows = Vector(
@@ -53,6 +67,7 @@ class AnalysisSuite extends munit.FunSuite:
 
   test("empty inputs and a single period produce no comparison rows") {
     // No groups means zero result rows; one period has zero preceding pairs.
+    assertEquals(Q1.run(Vector.empty).entries.size, 0)
     assertEquals(Q2.run(Vector.empty).entries.size, 0)
     assertEquals(Q3.run(Vector.empty).entries.size, 0)
     assertEquals(Q4.run(Vector.empty).entries.size, 0)
