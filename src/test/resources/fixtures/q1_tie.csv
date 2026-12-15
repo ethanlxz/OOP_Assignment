@@ -1,0 +1,4 @@
+date,admin1,admin2,market,market_id,latitude,longitude,category,commodity,commodity_id,unit,priceflag,pricetype,currency,price,usdprice
+2014-01-15,Hebei Sheng,Test City,Beta,1001,38.04,114.51,cereals and tubers,Wheat,84,KG,actual,Wholesale,CNY,3.00,0.50
+2014-01-15,Hebei Sheng,Test City,Alpha,1002,38.04,114.51,cereals and tubers,Wheat,84,KG,actual,Wholesale,CNY,3.00,0.50
+2014-01-15,Hebei Sheng,Test City,Gamma,1003,38.04,114.51,cereals and tubers,Wheat,84,KG,actual,Wholesale,CNY,2.40,0.40
