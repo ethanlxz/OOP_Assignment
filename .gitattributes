@@ -1,0 +1,3 @@
+# Keep the CSV line-ending tests distinct on every platform.
+src/test/resources/fixtures/messy.csv text eol=lf
+src/test/resources/fixtures/messy_crlf.csv text eol=crlf
