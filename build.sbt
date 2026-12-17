@@ -6,3 +6,4 @@ lazy val root = (project in file("."))
     scalacOptions ++= Seq("-Wunused:all", "-deprecation", "-feature"),
     libraryDependencies += "org.scalameta" %% "munit" % "1.0.0" % Test
   )
+// ai-assisted #1
