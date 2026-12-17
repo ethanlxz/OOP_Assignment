@@ -1,4 +1,4 @@
-# Design for Assignemtn 2
+# Design for Assignement 2
 
 Date: 26 November 2026
 
