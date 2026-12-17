@@ -33,6 +33,20 @@ ParseError is a sealed trait with the following case-classes:
 
 The loader returns `Either[ParseError, Row]` for each record. A bad record becomes a `Left` and is counted into the data quality. Errors are values and not exceptions, so a bad row can never crash the program.
 
+## `submission.json`
+```scala
+{
+  "group": 12,
+  "dataset": 1,
+  "distinction": "D1",
+  "numericColumns": ["usdprice", "price"],
+  "q1": { "entity": "market", "metric": "usdprice", "agg": "mean" },
+  "q2": { "group": "commodity", "value": "usdprice" },
+  "q3": { "entity": "market", "attr1": "usdprice", "attr2": "price", "op": ">", "threshold": "mean" },
+  "q4": { "entity": "market", "period": "date", "value": "usdprice" }
+}
+```
+
 ## Distinction Challenge
 **D1 Composable Query API**
 
