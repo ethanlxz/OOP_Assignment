@@ -8,6 +8,7 @@ sealed trait ParseError:
     case _: BadNumber => "bad_number"
     case _: DuplicateRecord => "duplicate"
 
+// ai-assisted: #1
 case class WrongColumnCount(record: Int, expected: Int, actual: Int) extends ParseError //Different number of fields from the header
 case class MissingField(record: Int, column: String) extends ParseError //column named in submission.json is empty after trimming
 case class BadNumber(record: Int, column: String, raw: String) extends ParseError //numeric column is not a finite number
