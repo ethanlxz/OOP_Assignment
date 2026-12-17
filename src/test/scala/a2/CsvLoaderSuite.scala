@@ -6,6 +6,7 @@ import a2.analysis.{Q1, Q2, Q3, Q4}
 
 class CsvLoaderSuite extends munit.FunSuite:
 
+  // ai-assisted: #3 (T) applies to the fixture data.
   private val path = "src/test/resources/fixtures/messy.csv"
 
   test("messy CSV data quality counts") {

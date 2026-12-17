@@ -1,4 +1,3 @@
-// ai-assisted: #3
 date,admin1,admin2,market,market_id,latitude,longitude,category,commodity,commodity_id,unit,priceflag,pricetype,currency,price,usdprice
 2014-01-15,Hebei Sheng,Shijiazhuang,Sijiazhuang,2605,38.04,114.51,cereals and tubers,Wheat,84,KG,actual,Wholesale,CNY,2.66,0.44
 2014-01-15,Hubei Sheng,Wuhan,"Wuhan, Central",2612,30.58,114.28,cereals and tubers,Maize,51,KG,actual,Wholesale,CNY,2.17,0.36
