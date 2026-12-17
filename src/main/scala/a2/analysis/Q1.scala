@@ -5,7 +5,6 @@ import a2.model.{Q1Entry, Q1Result, Row}
 /** Find Group 12's five markets with the highest mean USD price. */
 object Q1 extends Analysis[Q1Result]:
   private val TopN = 5
-  private val DecimalPlaces = 2
 
   /** Heading used by the report layer. */
   override val name: String = "Q1"
@@ -25,11 +24,7 @@ object Q1 extends Analysis[Q1Result]:
 
   // Step 2: rank markets by their rounded average, then alphabetically for ties.
   private val rankMarkets = Query[Vector[(String, Double)], Vector[(String, Double)]] { averages =>
-    averages.sortBy { case (market, average) =>
-      val rounded = BigDecimal.decimal(average)
-        .setScale(DecimalPlaces, BigDecimal.RoundingMode.HALF_UP)
-      (-rounded, market)
-    }
+    Statistics.rankByScore(averages)(_._2, _._1)
   }
 
   // Connect the queries, then transform the selected markets into result entries.

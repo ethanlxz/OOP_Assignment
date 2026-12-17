@@ -6,7 +6,6 @@ import a2.model.{Q3Entry, Q3Result, Row}
 object Q3 extends Analysis[Q3Result]:
   private val TopPercent = 20
   private val PercentScale = 100.0
-  private val DecimalPlaces = 2
 
   /** Heading used by the report layer. */
   override val name: String = "Q3"
@@ -24,11 +23,7 @@ object Q3 extends Analysis[Q3Result]:
 
   // Step 2: rank by the USD average, using the market name to break rounded ties.
   private val rankMarkets = Query[Vector[Q3Entry], Vector[Q3Entry]] { averages =>
-    averages.sortBy { entry =>
-      val roundedUsdMean = BigDecimal.decimal(entry.averageUsdPrice)
-        .setScale(DecimalPlaces, BigDecimal.RoundingMode.HALF_UP)
-      (-roundedUsdMean, entry.market)
-    }
+    Statistics.rankByScore(averages)(_.averageUsdPrice, _.market)
   }
 
   // Step 3: preserve the threshold over ALL markets before selecting candidates.
