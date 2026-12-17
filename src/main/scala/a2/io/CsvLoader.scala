@@ -5,7 +5,7 @@ import java.nio.charset.CodingErrorAction
 import scala.io.{Codec, Source}
 import scala.util.Using
 
-//Reads the csv file into accepted rows and count the rejected records
+/** Reads CSV files and separates accepted records from rejected records. */
 object CsvLoader:
 
   private val ByteOrderMark = "\uFEFF"
@@ -14,7 +14,13 @@ object CsvLoader:
   private case class Schema(width: Int, index: Map[String, Int], required: Vector[String], numeric: Vector[String])
   private case class Accumulate(seen: Set[String], accepted: Vector[Row], rejected: Vector[ParseError])
 
-  //Loads the file. Left holds a message when the file can't be read and the bad records are counted, never thrown
+  /** Loads records and validates required fields and numeric columns.
+    *
+    * @param path path to the CSV file
+    * @param required column names that must contain a value
+    * @param numeric column names that must contain a finite number
+    * @return a file read error message in `Left`, or accepted rows and record errors in `Right`
+    */
   def load(path: String, required: Vector[String], numeric: Vector[String]): Either[String, LoadResult] = readFile(path).map{text=>
     val records = CsvTokeniser.records(text.stripPrefix(ByteOrderMark)).filterNot(CsvTokeniser.isBlank)
 

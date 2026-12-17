@@ -1,6 +1,6 @@
 package a2.model
 
-//Columns matching the submission.json for the dataset.csv
+/** Header names used by the analyses and declared in `submission.json`. */
 object Columns:
   val Date: String = "date"
   val Market: String = "market"
@@ -8,15 +8,15 @@ object Columns:
   val Price: String = "price"
   val UsdPrice: String = "usdprice"
   val Required: Vector[String] = Vector(Date, Market, Commodity, Price, UsdPrice)
-  //numeric columns
+  /** Columns validated as finite numbers by the loader. */
   val Numeric: Vector[String] = Vector(Price, UsdPrice)
 
-//accepted record
+/** A validated food price observation from the CSV file. */
 case class Row(date: String, market: String, commodity: String, price: Double, usdPrice: Double)
 
-//row construction
+/** Construction helpers for validated rows. */
 object Row:
-  //Builds the Row from trimmed text values and parsed numbers, keyed by the column names
+  /** Builds a row from trimmed text and parsed numbers indexed by header name. */
   def from(text: Map[String, String], numbers: Map[String, Double]): Row =
     Row(
       text.getOrElse(Columns.Date, ""),

@@ -2,20 +2,20 @@ package a2.io
 
 import scala.annotation.tailrec
 
-//A raw csv record, raw text and fields
+/** A CSV record with its original text and decoded fields. */
 case class RawRecord(text: String, fields: Vector[String])
 
-//RFC 4180 record splitting
+/** Splits CSV text into records while respecting quoted fields. */
 object CsvTokeniser:
   private val Quote = '"'
   private val Comma = ','
   private val CarraigeReturn = '\r'
   private val LineFeed = '\n'
 
-  //True: for a blank record, either empty of whitespaces only
+  /** Tests whether the original record text is empty or contains only whitespace. */
   def isBlank(record: RawRecord): Boolean = record.text.trim.isEmpty
 
-  //Splits the whole text into records, including the blank ones
+  /** Returns records in file order, including blank records. */
   def records(content: String): Vector[RawRecord] =
     val n = content.length
 
